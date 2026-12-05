@@ -16,3 +16,11 @@ Each user has a username, games played, and best game score.
 Run the script using:
 
 ./number_guess.sh
+## Features tested
+
+- Random number generation.
+- New user registration.
+- Returning user recognition.
+- Game history storage.
+- Best game tracking.
+- Invalid input validation.

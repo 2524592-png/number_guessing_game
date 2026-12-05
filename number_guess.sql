@@ -152,33 +152,57 @@ INSERT INTO public.games VALUES (17, 7, 210);
 INSERT INTO public.games VALUES (18, 6, 186);
 INSERT INTO public.games VALUES (19, 6, 6);
 INSERT INTO public.games VALUES (20, 6, 16);
+INSERT INTO public.games VALUES (21, 8, 667);
+INSERT INTO public.games VALUES (22, 9, 301);
+INSERT INTO public.games VALUES (23, 8, 675);
+INSERT INTO public.games VALUES (24, 8, 535);
+INSERT INTO public.games VALUES (25, 8, 480);
+INSERT INTO public.games VALUES (26, 1, 15);
+INSERT INTO public.games VALUES (27, 10, 647);
+INSERT INTO public.games VALUES (28, 11, 318);
+INSERT INTO public.games VALUES (29, 10, 901);
+INSERT INTO public.games VALUES (30, 10, 198);
+INSERT INTO public.games VALUES (31, 10, 517);
+INSERT INTO public.games VALUES (32, 12, 554);
+INSERT INTO public.games VALUES (33, 13, 230);
+INSERT INTO public.games VALUES (34, 12, 812);
+INSERT INTO public.games VALUES (35, 12, 26);
+INSERT INTO public.games VALUES (36, 12, 886);
+INSERT INTO public.games VALUES (37, 1, 25);
 
 
 --
 -- Data for Name: users; Type: TABLE DATA; Schema: public; Owner: freecodecamp
 --
 
-INSERT INTO public.users VALUES (1, 'Alejandro', 4, 9);
 INSERT INTO public.users VALUES (2, 'user_1796476788375', 0, NULL);
 INSERT INTO public.users VALUES (3, 'user_1796476788374', 0, NULL);
 INSERT INTO public.users VALUES (4, 'user_1796476884877', 0, NULL);
 INSERT INTO public.users VALUES (5, 'user_1796476884876', 0, NULL);
 INSERT INTO public.users VALUES (6, 'user_1796477037185', 0, NULL);
 INSERT INTO public.users VALUES (7, 'user_1796477037184', 0, NULL);
+INSERT INTO public.users VALUES (8, 'user_1796477275737', 0, NULL);
+INSERT INTO public.users VALUES (9, 'user_1796477275736', 0, NULL);
+INSERT INTO public.users VALUES (11, 'user_1796477573374', 1, 318);
+INSERT INTO public.users VALUES (10, 'user_1796477573375', 4, 198);
+INSERT INTO public.users VALUES (13, 'user_1796477719934', 1, 230);
+INSERT INTO public.users VALUES (12, 'user_1796477719935', 4, 26);
+INSERT INTO public.users VALUES (14, 'PruebaAlejandro', 0, NULL);
+INSERT INTO public.users VALUES (1, 'Alejandro', 6, 9);
 
 
 --
 -- Name: games_game_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
 --
 
-SELECT pg_catalog.setval('public.games_game_id_seq', 20, true);
+SELECT pg_catalog.setval('public.games_game_id_seq', 37, true);
 
 
 --
 -- Name: users_user_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
 --
 
-SELECT pg_catalog.setval('public.users_user_id_seq', 7, true);
+SELECT pg_catalog.setval('public.users_user_id_seq', 14, true);
 
 
 --

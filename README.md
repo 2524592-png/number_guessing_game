@@ -24,3 +24,6 @@ Run the script using:
 - Game history storage.
 - Best game tracking.
 - Invalid input validation.
+## Game history
+
+The application saves every completed game in the PostgreSQL database, including the number of guesses used by each player.

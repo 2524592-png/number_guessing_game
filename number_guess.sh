@@ -5,15 +5,15 @@ SECRET_NUMBER=$(( RANDOM % 1000 + 1 ))
 echo "Enter your username:"
 read USERNAME
 
-USER_ID=$(psql -U freecodecamp -d number_guess -t -c "SELECT user_id FROM users WHERE username = '$USERNAME'" | xargs)
+USER_ID=$(psql -qAt -U freecodecamp -d number_guess -c "SELECT user_id FROM users WHERE username = '$USERNAME'")
 
 if [[ -z $USER_ID ]]
 then
-  USER_ID=$(psql -U freecodecamp -d number_guess -t -c "INSERT INTO users(username) VALUES('$USERNAME') RETURNING user_id" | xargs)
+  USER_ID=$(psql -qAt -U freecodecamp -d number_guess -c "INSERT INTO users(username) VALUES('$USERNAME') RETURNING user_id")
 
   echo "Welcome, $USERNAME! It looks like this is your first time here."
 else
-  USER_INFO=$(psql -U freecodecamp -d number_guess -A -t -F '|' -c "SELECT games_played, best_game FROM users WHERE user_id = $USER_ID")
+  USER_INFO=$(psql -qAt -U freecodecamp -d number_guess -F '|' -c "SELECT COUNT(*), MIN(number_of_guesses) FROM games WHERE user_id = $USER_ID")
 
   IFS='|' read -r GAMES_PLAYED BEST_GAME <<< "$USER_INFO"
 
@@ -49,6 +49,6 @@ done
 
 echo "You guessed it in $NUMBER_OF_GUESSES tries. The secret number was $SECRET_NUMBER. Nice job!"
 
-psql -U freecodecamp -d number_guess -c "INSERT INTO games(user_id, number_of_guesses) VALUES($USER_ID, $NUMBER_OF_GUESSES)" > /dev/null
+psql -q -U freecodecamp -d number_guess -c "INSERT INTO games(user_id, number_of_guesses) VALUES($USER_ID, $NUMBER_OF_GUESSES)" > /dev/null
 
-psql -U freecodecamp -d number_guess -c "UPDATE users SET games_played = games_played + 1, best_game = CASE WHEN best_game IS NULL OR $NUMBER_OF_GUESSES < best_game THEN $NUMBER_OF_GUESSES ELSE best_game END WHERE user_id = $USER_ID" > /dev/null
+psql -q -U freecodecamp -d number_guess -c "UPDATE users SET games_played = games_played + 1, best_game = CASE WHEN best_game IS NULL OR $NUMBER_OF_GUESSES < best_game THEN $NUMBER_OF_GUESSES ELSE best_game END WHERE user_id = $USER_ID" > /dev/null
